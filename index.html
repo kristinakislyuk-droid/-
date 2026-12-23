@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заявка на материалы</title>
+<meta name="description" content="Заявка на покупку материалов: позиции автоматически раскладываются по категориям, отправка поставщику в Viber или на почту.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none">
+        <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M6 15V7h4.2a3 3 0 0 1 0 6H6" stroke="var(--primary)" stroke-width="1.6"/>
+      </svg>
+      <span>Заявка на материалы</span>
+    </div>
+    <div class="topbar-right">
+      <span class="supplier-line" id="supplierLine">Поставщик не указан</span>
+      <button class="icon-btn" id="openSettings" type="button" aria-label="Настройки поставщика">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Поставщик</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Заявка на материалы</h1>
+    <p class="lead">Добавьте позиции — категория определится по названию. Сводка соберётся справа, отправите поставщику в Viber или на почту.</p>
+  </div>
+
+  <div class="app">
+
+    <!-- ФОРМА -->
+    <section class="panel form-panel" aria-labelledby="formTitle">
+      <div class="panel-head">
+        <h2 id="formTitle" class="panel-title">Позиции</h2>
+        <p class="count mono" id="posCount">0</p>
+      </div>
+
+      <div class="rows-head" aria-hidden="true">
+        <span>Наименование</span>
+        <span>Категория</span>
+        <span>Кол-во</span>
+        <span>Ед.</span>
+        <span></span>
+      </div>
+
+      <div class="rows" id="rows"></div>
+
+      <div class="demo-note" id="demoNote" hidden>
+        Это пример — замените своими позициями.
+        <button class="link-btn" type="button" id="clearDemo">Очистить</button>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-add" type="button" id="addRow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Добавить позицию
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 class="panel-title panel-title-sub">Параметры заявки</h2>
+
+      <div class="fields">
+        <div class="field">
+          <label for="fAddress">Объект или адрес доставки</label>
+          <input class="input" id="fAddress" type="text" placeholder="Минск, ул. Притыцкого 62, склад №3" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="fDate">Нужно к дате</label>
+          <input class="input" id="fDate" type="date">
+        </div>
+        <div class="field">
+          <label for="fContact">Контакт для связи</label>
+          <input class="input" id="fContact" type="text" placeholder="Иван, +375 29 000-00-00" autocomplete="name">
+        </div>
+        <div class="field field-wide">
+          <label for="fNote">Комментарий</label>
+          <textarea class="input" id="fNote" rows="2" placeholder="Разгрузка со стороны двора, нужны сертификаты"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- СВОДКА -->
+    <aside class="panel summary" aria-labelledby="sumTitle">
+      <div class="panel-head">
+        <h2 id="sumTitle" class="panel-title">Сводка заявки</h2>
+        <p class="count mono" id="sumCount">0 позиций</p>
+      </div>
+
+      <div class="groups" id="groups">
+        <p class="empty">Добавьте хотя бы одну позицию — здесь появятся категории и текст заявки.</p>
+      </div>
+
+      <div class="meta" id="meta" hidden></div>
+
+      <div class="send">
+        <button class="btn btn-primary" type="button" id="sendViber">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4h12v9H9l-4 3v-3H4V4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Отправить в Viber
+        </button>
+        <button class="btn btn-secondary" type="button" id="sendEmail">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 6.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6"/></svg>
+          Отправить на почту
+        </button>
+        <button class="btn btn-ghost" type="button" id="copyText">Скопировать текст</button>
+        <p class="send-note" id="sendNote"></p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="how">
+    <h2 class="panel-title">Как это работает</h2>
+    <ol class="how-list">
+      <li><span class="mono">01</span> Вводите материалы — категория подставляется по названию, её можно изменить.</li>
+      <li><span class="mono">02</span> Сводка группирует позиции по категориям в том же порядке, в каком их увидит поставщик.</li>
+      <li><span class="mono">03</span> Кнопка открывает чат Viber или письмо: текст заявки уже готов, контакты берутся из настроек.</li>
+    </ol>
+  </section>
+</main>
+
+<!-- Настройки поставщика -->
+<dialog id="settingsDialog" class="dialog">
+  <form class="dialog-form" id="settingsForm" novalidate>
+    <h2 class="panel-title">Контакты поставщика</h2>
+    <p class="dialog-lead">Куда отправлять заявку. Данные хранятся только в этом браузере.</p>
+
+    <div class="field">
+      <label for="sName">Название поставщика</label>
+      <input class="input" id="sName" type="text" placeholder="СтройБаза, ООО" autocomplete="organization">
+    </div>
+    <div class="field">
+      <label for="sViber">Viber</label>
+      <input class="input" id="sViber" type="tel" placeholder="+375 29 123-45-67" autocomplete="tel">
+      <p class="err" id="errViber" hidden>Введите номер в формате +375 XX XXX-XX-XX</p>
+    </div>
+    <div class="field">
+      <label for="sEmail">Почта</label>
+      <input class="input" id="sEmail" type="email" placeholder="zakaz@stroybaza.by" autocomplete="email">
+      <p class="err" id="errEmail" hidden>Проверьте адрес: нужен вид name@domain.by</p>
+    </div>
+
+    <div class="dialog-actions">
+      <button class="btn btn-ghost" type="button" id="cancelSettings">Отмена</button>
+      <button class="btn btn-primary" type="submit">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<datalist id="materialHints">
+  <option value="Кабель ВВГнг 3×2,5"></option>
+  <option value="Кабель ВВГнг 3×1,5"></option>
+  <option value="Розетка с заземлением"></option>
+  <option value="Автомат 16А"></option>
+  <option value="Труба ППР 25 мм"></option>
+  <option value="Муфта ППР 25 мм"></option>
+  <option value="Гипсокартон 2500×1200×12,5"></option>
+  <option value="Профиль направляющий 50/40"></option>
+  <option value="Штукатурка гипсовая 30 кг"></option>
+  <option value="Дюбель 6×40"></option>
+  <option value="Саморез по дереву 4,2×75"></option>
+  <option value="Краска акриловая белая 10 л"></option>
+  <option value="Грунтовка глубокого проникновения 10 л"></option>
+  <option value="Диск отрезной по металлу 125 мм"></option>
+  <option value="Перчатки х/б с ПВХ"></option>
+</datalist>
+
+<script src="app.js"></script>
+</body>
+</html>
